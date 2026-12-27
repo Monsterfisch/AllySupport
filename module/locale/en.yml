@@ -75,7 +75,7 @@ gold_share_tooltip: |
 help_group: Troops for allies
 help_group_descr: |
   AI lords come to the aid of their AI allies, and keep part of their attack army home when they
-  help anyone - you included.
+  do. When you ask for help, you get it as in the unmodified game.
 help_enabled: AI allies help each other
 help_enabled_tooltip: |
   When enemies close in on an AI lord, its AI allies send their attack army to its castle, just
@@ -96,12 +96,24 @@ help_recall_tooltip: |
   months, or until it has set out on its own attack, before it helps again.
 help_recall_strong: The ally feels strong again
 help_recall_army: Its own army is ready to attack
+help_attack_move: Helpers fight their way to the ally
+help_attack_move_tooltip: |
+  Troops an AI sends to help an ally (you included) march with attack-move, like your own
+  Shift-click orders: melee troops take on the enemies they meet along the way, and archers and
+  other ranged troops stop and shoot instead of running into melee. Once the enemies are dealt
+  with, they carry on to the ally's castle. Off: they walk there without stopping, as in the
+  unmodified game.
 army_enabled: Send only part of the attack army
 army_enabled_tooltip: |
   Normally an AI ally sends its whole attack army when it helps. With this on, it sends only
   the share below and keeps the rest at its own camp. Castle defenders, patrols and raiders
   never go. Engineers, laddermen, tunnellers and siege engines are the first to stay home. When
   the help ends, the troops kept home rejoin the army.
+army_whole: You always get the whole attack army
+army_whole_tooltip: |
+  When an AI ally helps you, it sends its whole attack army, as in the unmodified game, and only
+  keeps part of it home when it helps another AI. Its troops stay with you until you call the
+  help off. Off: it keeps part of its army home when it helps you, too.
 army_share: Share of the attack army sent (%)
 army_share_tooltip: |
   With 75, an attack army of 40 sends 30 and keeps 10 home. Troops recruited while it helps are

@@ -67,7 +67,9 @@ up to half, going down to half that line if it must.
   settings, as soon as the helping lord's own army is big enough to attack, so the stay doesn't
   hold back its attack. The troops then march back to their own castle, and that lord waits 3
   months (or until its own attack) before it helps again.
-- **75% of the attack army goes.** Whenever an AI ally helps - you or another AI - it sends
+- **You get the whole attack army** when you ask for help, as in the unmodified game, and it
+  stays until you call it off (a setting).
+- **75% of the attack army goes to AI allies.** When an AI ally helps another AI, it sends
   75% of its attack army and keeps the rest at its own camp. Castle defenders, patrols and
   raiders always stay. Engineers, laddermen, tunnellers and siege engines are the first to stay
   home. When the help ends, everyone rejoins the army.

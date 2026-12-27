@@ -183,10 +183,26 @@ options:
         text: '{{help_recall_strong}}'
       - name: army
         text: '{{help_recall_army}}'
+  - url: ally-support.help.attack_move
+    name: ally-support-help-attack-move
+    text: '{{help_attack_move}}'
+    tooltip: '{{help_attack_move_tooltip}}'
+    display: Switch
+    contents:
+      type: boolean
+      value: true
   - url: ally-support.army.enabled
     name: ally-support-army-enabled
     text: '{{army_enabled}}'
     tooltip: '{{army_enabled_tooltip}}'
+    display: Switch
+    contents:
+      type: boolean
+      value: true
+  - url: ally-support.army.whole_for_player
+    name: ally-support-army-whole-for-player
+    text: '{{army_whole}}'
+    tooltip: '{{army_whole_tooltip}}'
     display: Switch
     contents:
       type: boolean

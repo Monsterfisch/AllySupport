@@ -1,0 +1,155 @@
+goods_group: "Waren zwischen KI-Verbündeten"
+goods_group_descr: |
+  KI-Herren bitten ihre Verbündeten um Waren, die sie nicht kaufen können. Normalerweise
+  antwortest nur du; mit dieser Einstellung antworten auch ihre KI-Verbündeten.
+goods_enabled: "KI-Verbündete schicken sich gegenseitig Waren"
+goods_enabled_tooltip: |
+  Ein KI-Verbündeter schickt das Erbetene nur, wenn er danach noch sein eigenes Minimum behält
+  (die "Mindestwaren nach dem Handel" seines KI-Charakters) - dieselbe Regel wie bei deinen
+  Bitten. Hat ein Verbündeter die Waren geschickt, schicken die anderen sie nicht noch einmal.
+  Ein Verbündeter, der nichts entbehren kann, lehnt sofort ab. Nach einer erfüllten Bitte wartet
+  der Bittende seine "KI-Anfrageverzögerung" (aus seinem KI-Charakter, in Spielwochen), bevor er
+  wieder fragt; nach einer Ablehnung wartet er einen Monat. KI-Herren fragen nur, wenn sie etwas
+  brauchen, das sie nicht kaufen können. Was sie schicken, erscheint am Spielende in der
+  Statistik der gesendeten / erhaltenen Waren.
+goods_weak: "Schwache Verbündete bekommen mindestens die Hälfte"
+goods_weak_tooltip: |
+  Ist der bittende Verbündete schwach und kann der Geber nicht alles entbehren, schickt er bis
+  zur Hälfte des Erbetenen. Dafür darf er bis auf die Hälfte seines eigenen Minimums gehen.
+
+goods_no_pingpong: "Waren nie hin und her schicken"
+goods_no_pingpong_tooltip: |
+  Ohne dies können zwei Verbündete dieselben Waren ewig hin und her schicken. Mit dieser
+  Einstellung wird eine erfüllte Bitte von der Einkaufsliste gestrichen, ein Herr verschenkt nie
+  eine Ware, die er selbst haben will, und eine von einem Verbündeten erhaltene Ware wird 3
+  Monate lang nicht weitergegeben.
+goods_useful: "Nur schicken, was hilft"
+goods_useful_tooltip: |
+  Schickt, was der Bittende wirklich will (das Spiel fragt nach dem Doppelten), und nie mehr,
+  als er lagern kann - was über der Lagergrenze einer KI liegt, wird mit Verlust verkauft.
+  Waffen und Nahrung zuerst; Holz, Stein und andere Baustoffe nur, solange der Bittende nicht
+  bedroht ist.
+goods_protect: "Nur besser gestellte Verbündete geben"
+goods_protect_tooltip: |
+  Ein bedrohter oder schwacher Herr verschenkt nichts, und nur ein Verbündeter, dem es besser
+  geht als dem Bittenden, gibt - der am besten gestellte wird zuerst gefragt. Jeder Herr gibt
+  pro Monat höchstens den unten eingestellten Anteil jeder Ware ab.
+goods_rebuild: "Beim Wiederaufbau wichtiger Gebäude helfen, auch unter Angriff"
+goods_rebuild_tooltip: |
+  Ein Herr, der seinen Söldnerposten, seine Kaserne, Waffenkammer, Kornkammer oder seinen Markt
+  verloren hat, braucht sie zurück, um sich überhaupt verteidigen zu können. Solange er von einem
+  dieser Gebäude weniger hat als zuvor, bekommt er Holz und Stein zuerst - auch wenn er bedroht ist.
+goods_give_share: "Höchstens abgegebener Anteil einer Ware pro Monat (%)"
+goods_give_share_tooltip: |
+  Bei 30 gibt ein Herr mit 100 Stein höchstens 30 Stein im Monat ab, alle Bitten zusammen.
+  Dasselbe gilt für Gold.
+
+gold_group: "Gold zwischen KI-Verbündeten"
+gold_group_descr: |
+  Reiche KI-Herren helfen Verbündeten, die sie um Waren bitten, auch mit Gold aus.
+gold_enabled: "Reiche KI-Verbündete schicken Gold"
+gold_enabled_tooltip: |
+  Bittet ein KI-Verbündeter um Waren, schickt ein Herr mit viel Gold auch etwas Gold - aber nur,
+  wenn der Bittende weniger Gold hat als der Geber.
+gold_ask: "KI-Herren bitten ihre Verbündeten um Gold"
+gold_ask_tooltip: |
+  Will ein KI-Herr Waren, die er sich nicht leisten kann, bittet er dich und seine
+  KI-Verbündeten um das fehlende Gold (nicht öfter, als seine KI-Anfrageverzögerung erlaubt). Du
+  siehst die Bitte wie jede andere auf deinem Verbündeten-Bildschirm und kannst das Gold von dort
+  schicken. Ein KI-Verbündeter schickt es, wenn er danach noch seine Goldgrenze behält (siehe
+  unten); einem schwachen Verbündeten schickt er bis zur Hälfte und geht dafür notfalls bis auf
+  die Hälfte dieser Grenze.
+gold_recruit: "Das Rekrutieren eines schwachen Verbündeten bezahlen"
+gold_recruit_tooltip: |
+  Ist ein KI-Herr schwach oder bedroht und hat nicht das Gold zum Rekrutieren, schickt ihm ein
+  besser gestellter Verbündeter, was fehlt - aus Gold über seiner eigenen Grenze, im Rahmen
+  seines Monatsanteils.
+gold_recruit_buffer: "Rekrutierungsgold zusätzlich zu dem des KI-Charakters (Gold)"
+gold_recruit_buffer_tooltip: |
+  Das Rekrutierungsgold eines Herrn ist die "Rekrutierungs-Goldschwelle" seines KI-Charakters plus
+  dieser Wert. Diese Schwelle ist das, was das Spiel eine KI jeden Monat halten lässt, bevor sie
+  Geld ausgibt (oft nur 0-100); dieser Betrag legt ungefähr den Preis einiger Truppen obendrauf.
+gold_keep: "Gold, das ein Herr immer für sich behält"
+gold_keep_tooltip: |
+  Ein KI-Herr verschenkt nie Gold unter dieser Grenze - das behält er, um für seinen eigenen
+  nächsten Angriff weiter zu rekrutieren. Nur Gold darüber wird geteilt.
+gold_share: "Anteil des Goldes über dieser Grenze, den er schickt (%)"
+gold_share_tooltip: |
+  Bei 25 schickt ein Herr mit einer Grenze von 1000 Gold und 3000 Gold 500.
+
+help_group: "Truppen für Verbündete"
+help_group_descr: |
+  KI-Herren kommen ihren KI-Verbündeten zu Hilfe und behalten einen Teil ihrer Angriffsarmee
+  daheim, wenn sie das tun. Bittest du um Hilfe, bekommst du sie wie im unveränderten Spiel.
+help_enabled: "KI-Verbündete helfen einander"
+help_enabled_tooltip: |
+  Rücken Feinde an einen KI-Herrn heran, schicken seine KI-Verbündeten ihre Angriffsarmee zu
+  seiner Burg, so wie wenn du sie um Hilfe bittest. Ein Verbündeter kommt nur, wenn er selbst
+  nicht bedroht ist, nicht gerade angreift und die Armeegröße hat, die sein KI-Charakter braucht,
+  bevor er jemandem hilft. Die Truppen bleiben mindestens, bis die Burg wieder sicher ist (siehe
+  nächste Einstellung).
+help_months: "Mindestens so viele Monate bleiben"
+help_months_tooltip: |
+  Die Helfer bleiben mindestens so viele Spielmonate bei der Burg des Verbündeten, und länger,
+  solange die Burg noch in Gefahr ist - es sei denn, die Einstellung unten ruft sie früher heim.
+  Danach marschieren sie zurück zu ihrer eigenen Burg.
+help_recall: "Die Helfer früher heimrufen, wenn"
+help_recall_tooltip: |
+  Ruft die Helfer sofort heim, auch vor Ende der Mindestzeit. Solange sie fort sind, greift ihr
+  Herr niemanden an, ein langer Aufenthalt hält also auch seinen eigenen Angriff auf. "Seine
+  eigene Armee ist bereit" ruft sie heim, sobald der helfende Herr die Armeegröße hat, auf die er
+  vor einem Angriff wartet (die Truppen bei der Burg des Verbündeten zählen mit). Nach einer Hilfe
+  wartet ein Herr 3 Monate oder bis er zu seinem eigenen Angriff aufgebrochen ist, bevor er
+  wieder hilft.
+help_recall_strong: "Der Verbündete fühlt sich wieder stark"
+help_recall_army: "Seine eigene Armee ist bereit zum Angriff"
+help_attack_move: "Helfer kämpfen sich zum Verbündeten durch"
+help_attack_move_tooltip: |
+  Truppen, die eine KI einem Verbündeten (auch dir) zu Hilfe schickt, marschieren mit
+  Angriffsbewegung, wie deine eigenen Umschalt-Klick-Befehle: Nahkämpfer greifen Feinde an, denen
+  sie unterwegs begegnen, und Bogenschützen und andere Fernkämpfer bleiben stehen und schießen,
+  statt in den Nahkampf zu laufen. Sind die Feinde erledigt, ziehen sie weiter zur Burg des
+  Verbündeten. Aus: Sie laufen ohne anzuhalten hin, wie im unveränderten Spiel.
+army_enabled: "Nur einen Teil der Angriffsarmee schicken"
+army_enabled_tooltip: |
+  Normalerweise schickt ein KI-Verbündeter seine ganze Angriffsarmee, wenn er hilft. Mit dieser
+  Einstellung schickt er nur den Anteil unten und behält den Rest in seinem eigenen Lager.
+  Burgverteidiger, Patrouillen und Plünderer gehen nie mit. Ingenieure, Leiterträger, Tunnelgräber
+  und Belagerungsgeräte bleiben als Erste daheim. Endet die Hilfe, schließen sich die daheim
+  gebliebenen Truppen wieder der Armee an.
+army_whole: "Du bekommst immer die ganze Angriffsarmee"
+army_whole_tooltip: |
+  Hilft dir ein KI-Verbündeter, schickt er seine ganze Angriffsarmee, wie im unveränderten Spiel,
+  und behält nur dann einen Teil daheim, wenn er einer anderen KI hilft. Seine Truppen bleiben bei
+  dir, bis du die Hilfe beendest. Aus: Er behält auch dann einen Teil daheim, wenn er dir hilft.
+army_share: "Geschickter Anteil der Angriffsarmee (%)"
+army_share_tooltip: |
+  Bei 75 schickt eine Angriffsarmee von 40 Mann 30 los und behält 10 daheim. Truppen, die während
+  der Hilfe rekrutiert werden, werden genauso aufgeteilt.
+gates_enabled: "Das Tor für die Helfer öffnen"
+gates_enabled_tooltip: |
+  Eine angegriffene Burg hält ihre Tore geschlossen, also stehen die Helfer draußen. Mit dieser
+  Einstellung öffnet sich ein Tor der Burg, der sie helfen, wenn die Helfer davorstehen, und sie
+  werden hineingeschickt (auf den Bergfried, siehe unten). Wartet niemand mehr am Tor, schließt
+  es sich wieder wie gewohnt von selbst. Endet die Hilfe, öffnet sich das Tor genauso, um sie
+  hinauszulassen. Das gilt auch für deine Tore, wenn dir ein KI-Verbündeter zu Hilfe kommt.
+gates_keep: "Helfer stehen auf dem Bergfried des Verbündeten"
+gates_keep_tooltip: |
+  Einmal drinnen, werden die Helfer auf den Bergfried des Herrn geschickt, dem sie helfen -
+  derselbe Befehl, den eine KI ihren eigenen Bogenschützen gibt, wenn sie nervös ist -, damit
+  Bogen- und Armbrustschützen von dort oben schießen können. Wer oben keinen Platz findet, steht
+  um den Bergfried herum. Aus: Sie sammeln sich stattdessen im Lager des Herrn.
+
+diagnostics_group: "Diagnose"
+diagnostics_group_descr: |
+  Zum Testen.
+diagnostics_log: "Ins Log schreiben, was die Verbündeten schicken"
+diagnostics_log_tooltip: |
+  Schreibt eine Zeile in ucp3.log, wann immer eine KI Waren oder Gold schickt, einem Verbündeten
+  zu helfen beginnt oder aufhört, Truppen daheim behält oder ein Tor für verbündete Truppen
+  öffnet - und einmal im Monat eine Übersicht, was jeder KI-Herr gegeben und bekommen hat und wie
+  er dasteht.
+gold_after_castle: "KI-Verbündete geben Gold erst, wenn ihre Burg gebaut ist"
+gold_after_castle_tooltip: "Ein KI-Verbündeter behält all sein Gold, bis er seine Burg so weit gebaut hat, wie der Boden es zulässt - jeder Teil seines Burgplans gesetzt oder als blockiert erkannt. Erst dann gibt er dir oder anderen Verbündeten Gold, damit sein Startgold in seine Burg fließt und nicht weggebeten werden kann. Waren sind nicht betroffen."
+gold_player: "KI-Verbündete geben dir Gold"
+gold_player_tooltip: "Bittest du einen KI-Verbündeten um Gold, schickt er es, wenn er danach mindestens seine Goldgrenze (Behaltenes Gold) behält. Das unveränderte Spiel lässt einen KI-Verbündeten nie Gold geben."

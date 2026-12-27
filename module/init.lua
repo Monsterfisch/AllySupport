@@ -62,8 +62,9 @@
      the troops where they are when a help ends, so they are sent home with
      sendUnitsToPlayerIDsKeepIfPossible(helper, helper); the lord then waits 3 months or for its
      own attack before it helps again.
-  4. Army share: the game sends every attack troop to help. Whenever an AI is helping anyone
-     (player or AI), 25% of its attack army (behaviours 10-20) is moved into a troop of its own
+  4. Army share: the game sends every attack troop to help. Whenever an AI is helping an AI ally
+     (a human too with army.whole_for_player off; else a human gets the whole army, as in the
+     unmodified game, and the module never ends that help), 25% of its attack army (behaviours 10-20) is moved into a troop of its own
      (createTribeForPlayer) that the AI has not registered in aiTribeIDs and so never orders,
      and sent back to its own camp; the other 75% go. Jobs (engineers, laddermen, tunnellers,
      siege crews) stay home first. Recruits joining the attack army while it helps are split
@@ -90,8 +91,8 @@ local DEFAULTS = {
     give_share = 30, rebuild = true },
   gold = { enabled = true, keep = 1000, share = 25, ask = true, recruit = true, player = true, after_castle = true,
     recruit_buffer = 300 },
-  help = { enabled = true, months = 6, recall = "strong" },
-  army = { enabled = true, share = 75 },
+  help = { enabled = true, months = 6, recall = "strong", attack_move = true },
+  army = { enabled = true, share = 75, whole_for_player = true },
   gates = { enabled = true, keep = true },
   diagnostics = { log = false },
 }
@@ -155,6 +156,15 @@ local SEND_STATE = { 0x00, { 0x8B, 0x87 } }
 local SEND_ASKER = { 0x10, { 0x8B, 0x87 } }
 local SEND_TROOPS = 0x37
 local SEND_TO_KEEP = 0x142       -- in sendUnitsToPlayerIDsKeepIfPossible: call sendUnitsToKeep
+-- Attack-move for helpers: the help's moves are all giveTribeMoveInstruction calls, from
+-- sendUnitsToPlayerIDsKeepIfPossible itself (to a gatehouse when the keep can't be reached) and
+-- from commandUnitsToLocation (sendUnitsToKeep, sendUnitsToCampfire). Both call sites are
+-- redirected; while the help send runs they pass rallyBool -1 and storeAsRoute 1, the same
+-- route a human Shift waypoint order writes (tribe +0x22E = -1), which makes melee engage and
+-- ranged stop and shoot on the way.
+local SEND_MOVE = 0x15F          -- in sendUnitsToPlayerIDsKeepIfPossible: call giveTribeMoveInstruction
+local KEEP_COMMAND = 0x3C        -- in sendUnitsToKeep: call commandUnitsToLocation
+local COMMAND_MOVE = 0x1D2       -- in commandUnitsToLocation: call giveTribeMoveInstruction
 -- sendUnitsToPlayerIDsKeepIfPossible reads the helper's own camp: y, then x.
 local CAMP_Y = { 0x16, { 0x8B, 0x9E } }
 local CAMP_X = { 0x1D, { 0x8B, 0xBE } }
@@ -898,14 +908,15 @@ local function release(h)
       moved = moved + 1
     end
   end)
-  diag("player %d stops helping: %d kept troops back in its army", h, moved)
+  diag("player %d: %d kept troops back in its army", h, moved)
 end
 
 local function keepHome(h)
   local base = player(h)
   local asker = rd32(base + P.ASKER)
   if rd32(base + P.REQUEST_STATE) ~= REQUEST_HELP or asker < 1 or asker > 8
-      or not allies(h, asker) or not lordAlive(asker) then
+      or not allies(h, asker) or not lordAlive(asker)
+      or (O.wholeForPlayer and not isAI(asker)) then
     release(h)
     return
   end
@@ -1176,6 +1187,10 @@ local function update(h)
     F.send(G.aiState, h, h)
     diag("player %d's troops go home", h)
   end
+  if O.log and state == REQUEST_HELP and not wasHelping[h] and not isAI(rd32(player(h) + P.ASKER)) then
+    diag("player %d helps player %d on request, %d attack troops", h, rd32(player(h) + P.ASKER),
+      rd32(player(h) + P.ATTACK_TROOPS))
+  end
   wasHelping[h] = state == REQUEST_HELP
 end
 
@@ -1225,6 +1240,26 @@ skip:
 jmp GATE_END
 ]]
 
+-- Replaces the help's call of sendUnitsToPlayerIDsKeepIfPossible (thiscall, 2 args).
+local HELP_STUB = [[
+mov byte [FLAG],1
+push dword [esp+8]
+push dword [esp+8]
+call SEND
+mov byte [FLAG],0
+ret 8
+]]
+
+-- Replaces a call of giveTribeMoveInstruction(tribe, x, y, rallyBool, storeAsRoute, speed).
+local ROUTE_STUB = [[
+cmp byte [FLAG],0
+je go
+mov dword [esp+0x10],0xFFFFFFFF
+mov dword [esp+0x14],1
+go:
+jmp MOVE
+]]
+
 local STUB = [[
 mov eax,[esp+4]
 mov [PLAYER],eax
@@ -1269,7 +1304,10 @@ local function resolve()
   end
   local sendTroops = readCallTarget(send, SEND_TROOPS, "sendUnitsToPlayerIDsKeepIfPossible")
   F.send = core.exposeCode(sendTroops, 3, 1)
-  F.toKeep = core.exposeCode(readCallTarget(sendTroops, SEND_TO_KEEP, "sendUnitsToKeep"), 3, 1)
+  local toKeep = readCallTarget(sendTroops, SEND_TO_KEEP, "sendUnitsToKeep")
+  F.toKeep = core.exposeCode(toKeep, 3, 1)
+  G.helpCall, G.sendTroops = send + SEND_TROOPS, sendTroops
+  G.routeCalls = { sendTroops + SEND_MOVE, readCallTarget(toKeep, KEEP_COMMAND, "commandUnitsToLocation") + COMMAND_MOVE }
   if readOperand(sendTroops, CAMP_X, "the helper's camp") ~= G.players + P.CAMP_X
       or readOperand(sendTroops, CAMP_Y, "the helper's camp") ~= G.players + P.CAMP_Y then
     error(MODULE_NAME .. ": the player array is not laid out as the module expects")
@@ -1321,7 +1359,13 @@ local function resolve()
   F.addToItsTribe = core.exposeCode(its, 3, 1)
   F.addToTribe = core.exposeCode(readCallTarget(its, ITS_ADD_TO_TRIBE, "addUnitToTribe"), 3, 1)
   F.createTribe = core.exposeCode(scan(AOB_CREATE_TRIBE, "createTribeForPlayer"), 2, 1)
-  F.move = core.exposeCode(scan(AOB_MOVE, "giveTribeMoveInstruction"), 7, 1)
+  G.move = scan(AOB_MOVE, "giveTribeMoveInstruction")
+  F.move = core.exposeCode(G.move, 7, 1)
+  for _, call in ipairs(G.routeCalls) do
+    if readCallTarget(call, 0, "giveTribeMoveInstruction") ~= G.move then
+      error(MODULE_NAME .. ": the help's move orders are not the code this module knows")
+    end
+  end
   F.apply = core.exposeCode(apply, 4, 1)
 end
 
@@ -1344,15 +1388,17 @@ local function enable(self, config)
   O.recruitBuffer = number(setting(config, "gold", "recruit_buffer"), 0, 5000)
   if O.goldShare == 0 then O.gold = false end
   O.help = setting(config, "help", "enabled") == true
+  O.attackMove = setting(config, "help", "attack_move") == true
   O.stayMonths = number(setting(config, "help", "months"), 0, 120)
   O.recall = setting(config, "help", "recall") == "army" and "army" or "strong"
   O.army = setting(config, "army", "enabled") == true
+  O.wholeForPlayer = setting(config, "army", "whole_for_player") == true
   O.armyShare = number(setting(config, "army", "share"), 0, 100)
   if O.armyShare == 0 then O.army = false end
   O.gates = setting(config, "gates", "enabled") == true
   O.onKeep = setting(config, "gates", "keep") == true
   O.log = setting(config, "diagnostics", "log") == true
-  if not (O.goods or O.gold or O.goldAsk or O.goldRecruit or O.goldPlayer or O.help or O.army or O.gates) then
+  if not (O.goods or O.gold or O.goldAsk or O.goldRecruit or O.goldPlayer or O.help or O.army or O.gates or O.attackMove) then
     log(INFO, MODULE_NAME .. ": every part is off")
     return
   end
@@ -1410,6 +1456,17 @@ local function enable(self, config)
     table.insert(self.saved, { address = G.gateSite, bytes = core.readBytes(G.gateSite, GATE_SITE_SIZE) })
     core.writeCode(G.gateSite, { 0xE9, core.itob(core.getRelativeAddress(G.gateSite, gateStub, -5)), 0x90, 0x90 })
   end
+  if O.attackMove then
+    local flag = core.allocate(4, true)
+    local helpStub = core.allocateAssembly(HELP_STUB, { FLAG = flag, SEND = G.sendTroops })
+    local routeStub = core.allocateAssembly(ROUTE_STUB, { FLAG = flag, MOVE = G.move })
+    local patches = { { G.helpCall, helpStub } }
+    for _, call in ipairs(G.routeCalls) do table.insert(patches, { call, routeStub }) end
+    for _, patch in ipairs(patches) do
+      table.insert(self.saved, { address = patch[1], bytes = core.readBytes(patch[1], 5) })
+      core.writeCode(patch[1], { 0xE8, core.itob(core.getRelativeAddress(patch[1], patch[2], -5)) })
+    end
+  end
   if O.goldPlayer then
     local site = G.enough + ENOUGH_GOLD.site
     for i, byte in ipairs(ENOUGH_GOLD.bytes) do
@@ -1444,9 +1501,9 @@ local function enable(self, config)
       return original(sender, resource, amount, receiver)
     end, handler, 4, 0, ENOUGH_GOLD.requestSize)
   end
-  log(INFO, string.format("%s: on (goods %s, gold %s, help %s, army %s%%, gates %s); hooked 0x%X",
+  log(INFO, string.format("%s: on (goods %s, gold %s, help %s, attack-move %s, army %s%%, gates %s); hooked 0x%X",
     MODULE_NAME, O.goods and "on" or "off", O.gold and "on" or "off", O.help and "on" or "off",
-    O.army and O.armyShare or 100, O.gates and "on" or "off", G.site))
+    O.attackMove and "on" or "off", O.army and O.armyShare or 100, O.gates and "on" or "off", G.site))
 end
 
 local function disable(self, config)
